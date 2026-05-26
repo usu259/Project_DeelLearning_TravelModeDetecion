@@ -1,0 +1,26 @@
+{
+  "MODES": [
+    "walk",
+    "bike",
+    "bus",
+    "car",
+    "train"
+  ],
+  "FEATURE_COLS": [
+    "dt",
+    "speed",
+    "acceleration",
+    "bearing_rate"
+  ],
+  "MODE_TO_IDX": {
+    "walk": 0,
+    "bike": 1,
+    "bus": 2,
+    "car": 3,
+    "train": 4
+  },
+  "MAX_LEN": 256,
+  "MIN_LEN": 8,
+  "SEED": 42,
+  "N_SPLITS": 5
+}

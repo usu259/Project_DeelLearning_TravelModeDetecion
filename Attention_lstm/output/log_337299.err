@@ -1,0 +1,2 @@
+slurmstepd: error: execve(): Attention_lstm.py: Exec format error
+srun: error: node301: task 0: Exited with exit code 8

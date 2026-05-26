@@ -1,0 +1,12 @@
+Trajectory-level
+
+              precision    recall  f1-score   support
+
+        walk      0.949     0.990     0.969      4048
+        bike      0.871     0.669     0.757      1351
+         bus      0.618     0.743     0.675      1943
+         car      0.675     0.557     0.610      1453
+
+    accuracy                          0.814      8795
+   macro avg      0.778     0.740     0.753      8795
+weighted avg      0.819     0.814     0.812      8795

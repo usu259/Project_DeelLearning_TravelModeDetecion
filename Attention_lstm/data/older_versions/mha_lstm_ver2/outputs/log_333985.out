@@ -1,0 +1,145 @@
+device: cuda  model: LSTM-MHA_ver2
+
+============================================================
+MODELLO: LSTM-MHA_ver2
+============================================================
+
+--- FOLD 1 ---
+  finestre: tr=16539 va=1328 te=1227
+  ep01  tr=0.620  va=0.516
+  ep10  tr=0.841  va=0.652
+  ep20  tr=0.874  va=0.696
+  early stop ep 30  best va=0.731
+  window  acc=0.892  macro-F1=0.633
+  traj    macro-F1=0.681  kappa=0.832  (RF: 0.807)
+
+--- FOLD 2 ---
+  finestre: tr=16714 va=1710 te=670
+  ep01  tr=0.639  va=0.633
+  ep10  tr=0.856  va=0.635
+  ep20  tr=0.881  va=0.620
+  early stop ep 21  best va=0.657
+  window  acc=0.899  macro-F1=0.769
+  traj    macro-F1=0.781  kappa=0.838  (RF: 0.807)
+
+--- FOLD 3 ---
+  finestre: tr=9485 va=1987 te=7622
+  ep01  tr=0.561  va=0.562
+  ep10  tr=0.833  va=0.609
+  ep20  tr=0.874  va=0.608
+  early stop ep 22  best va=0.709
+  window  acc=0.837  macro-F1=0.742
+  traj    macro-F1=0.709  kappa=0.819  (RF: 0.807)
+
+--- FOLD 4 ---
+  finestre: tr=13546 va=1828 te=3720
+  ep01  tr=0.630  va=0.552
+  ep10  tr=0.855  va=0.684
+  ep20  tr=0.886  va=0.698
+  early stop ep 23  best va=0.717
+  window  acc=0.700  macro-F1=0.648
+  traj    macro-F1=0.673  kappa=0.677  (RF: 0.807)
+
+--- FOLD 5 ---
+  finestre: tr=13191 va=48 te=5855
+  ep01  tr=0.565  va=0.513
+  ep10  tr=0.808  va=0.422
+  early stop ep 12  best va=0.549
+  window  acc=0.771  macro-F1=0.729
+  traj    macro-F1=0.704  kappa=0.716  (RF: 0.807)
+
+============================================================
+RISULTATI 5-FOLD  [LSTM-MHA_ver2]
+  accuracy   : 0.820 ± 0.075
+  macro-F1   : 0.704 ± 0.054
+  kappa-traj : 0.776 ± 0.067
+
+Window-level report (pooled):
+              precision    recall  f1-score   support
+
+        walk      0.903     0.966     0.933      6263
+        bike      0.789     0.846     0.817      2989
+         bus      0.743     0.731     0.737      5076
+         car      0.644     0.502     0.564      3238
+       train      0.764     0.836     0.799      1528
+
+    accuracy                          0.796     19094
+   macro avg      0.769     0.776     0.770     19094
+weighted avg      0.788     0.796     0.789     19094
+
+Trajectory-level report (pooled) — confronto diretto RF:
+              precision    recall  f1-score   support
+
+        walk      0.948     0.975     0.961      4048
+        bike      0.817     0.865     0.841      1351
+         bus      0.758     0.748     0.753      1943
+         car      0.712     0.557     0.625      1453
+       train      0.470     0.787     0.589       221
+
+    accuracy                          0.838      9016
+   macro avg      0.741     0.786     0.754      9016
+weighted avg      0.838     0.838     0.835      9016
+
+Kappa pooled: 0.768  (RF baseline: 0.807)
+Confusion matrix traj-level:
+[[3945   82    8    7    6]
+ [  64 1169   83   31    4]
+ [  97  115 1453  258   20]
+ [  55   59  363  810  166]
+ [   2    5    9   31  174]]
+
+============================================================
+RESULTS — LSTM-MHA_ver2
+  accuracy   : 0.820 ± 0.075
+  macro-F1   : 0.704 ± 0.054
+  kappa-traj : 0.776 ± 0.067
+  kappa pooled: 0.768  (RF baseline: 0.807)
+
+Window-level:
+              precision    recall  f1-score   support
+
+        walk      0.903     0.966     0.933      6263
+        bike      0.789     0.846     0.817      2989
+         bus      0.743     0.731     0.737      5076
+         car      0.644     0.502     0.564      3238
+       train      0.764     0.836     0.799      1528
+
+    accuracy                          0.796     19094
+   macro avg      0.769     0.776     0.770     19094
+weighted avg      0.788     0.796     0.789     19094
+
+Trajectory-level:
+              precision    recall  f1-score   support
+
+        walk      0.948     0.975     0.961      4048
+        bike      0.817     0.865     0.841      1351
+         bus      0.758     0.748     0.753      1943
+         car      0.712     0.557     0.625      1453
+       train      0.470     0.787     0.589       221
+
+    accuracy                          0.838      9016
+   macro avg      0.741     0.786     0.754      9016
+weighted avg      0.838     0.838     0.835      9016
+
+Confusion matrix:
+ [[3945   82    8    7    6]
+ [  64 1169   83   31    4]
+ [  97  115 1453  258   20]
+ [  55   59  363  810  166]
+ [   2    5    9   31  174]]
+
+Files saved in outputs/LSTM-MHA_ver2/
+  results.json
+  fold_metrics.csv
+  confusion_matrix.csv
+  report_window.txt
+  report_traj.txt
+
+Generating plots for LSTM-MHA_ver2...
+Plots saved:
+  confusion_matrix.png
+  per_fold_kappa.png
+  training_curves.png
+  per_class_f1.png
+
+Done. Everything saved in: outputs/LSTM-MHA_ver2/

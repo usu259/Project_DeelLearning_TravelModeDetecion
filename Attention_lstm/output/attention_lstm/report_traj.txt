@@ -1,0 +1,14 @@
+Attention-lstm v1
+
+Trajectory-level
+
+              precision    recall  f1-score   support
+
+        walk      0.936     0.985     0.960      4048
+        bike      0.853     0.823     0.838      1351
+         bus      0.710     0.751     0.730      1943
+         car      0.730     0.590     0.652      1453
+
+    accuracy                          0.843      8795
+   macro avg      0.807     0.787     0.795      8795
+weighted avg      0.839     0.843     0.840      8795

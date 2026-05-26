@@ -1,0 +1,12 @@
+Window-level
+
+              precision    recall  f1-score   support
+
+        walk      0.902     0.989     0.944      6263
+        bike      0.839     0.616     0.711      2989
+         bus      0.620     0.712     0.663      5076
+         car      0.599     0.495     0.542      3238
+
+    accuracy                          0.755     17566
+   macro avg      0.740     0.703     0.715     17566
+weighted avg      0.754     0.755     0.749     17566

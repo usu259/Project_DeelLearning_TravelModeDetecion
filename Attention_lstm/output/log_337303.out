@@ -1,0 +1,128 @@
+device: cuda  model: attention_lstm
+
+============================================================
+Model: attention_lstm
+============================================================
+
+--- FOLD 1 ---
+  windows: tr=15666  va=896  te=1004
+  ep01  tr_loss=0.781  va_loss=0.764  tr_f1=0.713  va_f1=0.639
+  ep10  tr_loss=0.483  va_loss=0.672  tr_f1=0.838  va_f1=0.678
+  ep20  tr_loss=0.393  va_loss=0.616  tr_f1=0.869  va_f1=0.689
+  early stop ep 30  best va_f1=0.726
+  window  acc=0.911  macro-F1=0.818
+  traj    macro-F1=0.863  kappa=0.915
+
+--- FOLD 2 ---
+  windows: tr=9509  va=4634  te=3423
+  ep01  tr_loss=0.868  va_loss=0.668  tr_f1=0.632  va_f1=0.733
+  ep10  tr_loss=0.525  va_loss=0.604  tr_f1=0.814  va_f1=0.777
+  ep20  tr_loss=0.439  va_loss=0.547  tr_f1=0.842  va_f1=0.777
+  early stop ep 22  best va_f1=0.809
+  window  acc=0.765  macro-F1=0.722
+  traj    macro-F1=0.742  kappa=0.708
+
+--- FOLD 3 ---
+  windows: tr=9907  va=4079  te=3580
+  ep01  tr_loss=0.822  va_loss=0.782  tr_f1=0.668  va_f1=0.655
+  ep10  tr_loss=0.493  va_loss=0.752  tr_f1=0.819  va_f1=0.692
+  ep20  tr_loss=0.399  va_loss=0.724  tr_f1=0.852  va_f1=0.737
+  early stop ep 27  best va_f1=0.752
+  window  acc=0.853  macro-F1=0.774
+  traj    macro-F1=0.805  kappa=0.819
+
+--- FOLD 4 ---
+  windows: tr=12828  va=601  te=4137
+  ep01  tr_loss=0.783  va_loss=0.469  tr_f1=0.706  va_f1=0.804
+  ep10  tr_loss=0.446  va_loss=0.372  tr_f1=0.853  va_f1=0.792
+  early stop ep 15  best va_f1=0.815
+  window  acc=0.772  macro-F1=0.719
+  traj    macro-F1=0.760  kappa=0.756
+
+--- FOLD 5 ---
+  windows: tr=9915  va=2229  te=5422
+  ep01  tr_loss=0.897  va_loss=0.582  tr_f1=0.641  va_f1=0.829
+  early stop ep 10  best va_f1=0.861
+  window  acc=0.772  macro-F1=0.712
+  traj    macro-F1=0.742  kappa=0.722
+
+============================================================
+5-Fold Results  [attention_lstm]
+  macro-F1   : 0.749 ± 0.041
+  kappa-traj : 0.784 ± 0.076
+
+Window-level report (pooled):
+              precision    recall  f1-score   support
+
+        walk      0.881     0.980     0.928      6263
+        bike      0.837     0.788     0.812      2989
+         bus      0.717     0.732     0.725      5076
+         car      0.675     0.541     0.601      3238
+
+    accuracy                          0.795     17566
+   macro avg      0.778     0.761     0.766     17566
+weighted avg      0.788     0.795     0.789     17566
+
+Trajectory-level report (pooled):
+              precision    recall  f1-score   support
+
+        walk      0.936     0.985     0.960      4048
+        bike      0.853     0.823     0.838      1351
+         bus      0.710     0.751     0.730      1943
+         car      0.730     0.590     0.652      1453
+
+    accuracy                          0.843      8795
+   macro avg      0.807     0.787     0.795      8795
+weighted avg      0.839     0.843     0.840      8795
+
+Kappa pooled: 0.770
+Confusion matrix (traj-level):
+[[3989   41   10    8]
+ [  97 1112  108   34]
+ [ 129   80 1459  275]
+ [  49   70  477  857]]
+
+============================================================
+RESULTS — attention_lstm
+  macro-F1   : 0.749 ± 0.041
+  kappa-traj : 0.784 ± 0.076
+  kappa pooled: 0.770
+
+Window-level:
+              precision    recall  f1-score   support
+
+        walk      0.881     0.980     0.928      6263
+        bike      0.837     0.788     0.812      2989
+         bus      0.717     0.732     0.725      5076
+         car      0.675     0.541     0.601      3238
+
+    accuracy                          0.795     17566
+   macro avg      0.778     0.761     0.766     17566
+weighted avg      0.788     0.795     0.789     17566
+
+Trajectory-level:
+              precision    recall  f1-score   support
+
+        walk      0.936     0.985     0.960      4048
+        bike      0.853     0.823     0.838      1351
+         bus      0.710     0.751     0.730      1943
+         car      0.730     0.590     0.652      1453
+
+    accuracy                          0.843      8795
+   macro avg      0.807     0.787     0.795      8795
+weighted avg      0.839     0.843     0.840      8795
+
+Confusion matrix:
+ [[3989   41   10    8]
+ [  97 1112  108   34]
+ [ 129   80 1459  275]
+ [  49   70  477  857]]
+
+Generating plots for attention_lstm...
+Plots saved:
+  confusion_matrix.png
+  training_curves.png
+  fold_metrics.png
+  per_class_f1.png
+
+Done. Everything saved in: outputs/attention_lstm/

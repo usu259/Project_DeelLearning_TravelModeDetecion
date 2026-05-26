@@ -1,0 +1,126 @@
+device: cuda  model: transformer
+
+============================================================
+Model: transformer
+============================================================
+
+--- FOLD 1 ---
+  windows: tr=15666  va=896  te=1004
+  ep01  tr_loss=0.701  va_loss=0.660  tr_f1=0.750  va_f1=0.656
+  ep10  tr_loss=0.453  va_loss=0.726  tr_f1=0.841  va_f1=0.654
+  early stop ep 19  best va_f1=0.706
+  window  acc=0.927  macro-F1=0.858
+  traj    macro-F1=0.880  kappa=0.911
+
+--- FOLD 2 ---
+  windows: tr=9509  va=4634  te=3423
+  ep01  tr_loss=0.780  va_loss=0.579  tr_f1=0.681  va_f1=0.743
+  ep10  tr_loss=0.484  va_loss=0.555  tr_f1=0.822  va_f1=0.758
+  ep20  tr_loss=0.374  va_loss=0.515  tr_f1=0.859  va_f1=0.787
+  early stop ep 22  best va_f1=0.796
+  window  acc=0.763  macro-F1=0.713
+  traj    macro-F1=0.745  kappa=0.710
+
+--- FOLD 3 ---
+  windows: tr=9907  va=4079  te=3580
+  ep01  tr_loss=0.717  va_loss=0.697  tr_f1=0.730  va_f1=0.676
+  early stop ep 9  best va_f1=0.676
+  window  acc=0.817  macro-F1=0.714
+  traj    macro-F1=0.741  kappa=0.763
+
+--- FOLD 4 ---
+  windows: tr=12828  va=601  te=4137
+  ep01  tr_loss=0.697  va_loss=0.403  tr_f1=0.749  va_f1=0.832
+  ep10  tr_loss=0.389  va_loss=0.393  tr_f1=0.866  va_f1=0.797
+  early stop ep 11  best va_f1=0.834
+  window  acc=0.735  macro-F1=0.640
+  traj    macro-F1=0.683  kappa=0.708
+
+--- FOLD 5 ---
+  windows: tr=9915  va=2229  te=5422
+  ep01  tr_loss=0.807  va_loss=0.451  tr_f1=0.680  va_f1=0.855
+  ep10  tr_loss=0.429  va_loss=0.410  tr_f1=0.841  va_f1=0.835
+  early stop ep 11  best va_f1=0.856
+  window  acc=0.691  macro-F1=0.662
+  traj    macro-F1=0.717  kappa=0.654
+
+============================================================
+5-Fold Results  [transformer]
+  macro-F1   : 0.717 ± 0.076
+  kappa-traj : 0.749 ± 0.088
+
+Window-level report (pooled):
+              precision    recall  f1-score   support
+
+        walk      0.902     0.989     0.944      6263
+        bike      0.839     0.616     0.711      2989
+         bus      0.620     0.712     0.663      5076
+         car      0.599     0.495     0.542      3238
+
+    accuracy                          0.755     17566
+   macro avg      0.740     0.703     0.715     17566
+weighted avg      0.754     0.755     0.749     17566
+
+Trajectory-level report (pooled):
+              precision    recall  f1-score   support
+
+        walk      0.949     0.990     0.969      4048
+        bike      0.871     0.669     0.757      1351
+         bus      0.618     0.743     0.675      1943
+         car      0.675     0.557     0.610      1453
+
+    accuracy                          0.814      8795
+   macro avg      0.778     0.740     0.753      8795
+weighted avg      0.819     0.814     0.812      8795
+
+Kappa pooled: 0.727
+Confusion matrix (traj-level):
+[[4006   37    5    0]
+ [  74  904  319   54]
+ [  99   64 1444  336]
+ [  42   33  569  809]]
+
+============================================================
+RESULTS — transformer
+  macro-F1   : 0.717 ± 0.076
+  kappa-traj : 0.749 ± 0.088
+  kappa pooled: 0.727
+
+Window-level:
+              precision    recall  f1-score   support
+
+        walk      0.902     0.989     0.944      6263
+        bike      0.839     0.616     0.711      2989
+         bus      0.620     0.712     0.663      5076
+         car      0.599     0.495     0.542      3238
+
+    accuracy                          0.755     17566
+   macro avg      0.740     0.703     0.715     17566
+weighted avg      0.754     0.755     0.749     17566
+
+Trajectory-level:
+              precision    recall  f1-score   support
+
+        walk      0.949     0.990     0.969      4048
+        bike      0.871     0.669     0.757      1351
+         bus      0.618     0.743     0.675      1943
+         car      0.675     0.557     0.610      1453
+
+    accuracy                          0.814      8795
+   macro avg      0.778     0.740     0.753      8795
+weighted avg      0.819     0.814     0.812      8795
+
+Confusion matrix:
+ [[4006   37    5    0]
+ [  74  904  319   54]
+ [  99   64 1444  336]
+ [  42   33  569  809]]
+
+Generating plots for transformer...
+Plots saved:
+  confusion_matrix.png
+  training_curves.png
+  fold_metrics.png
+  per_class_f1.png
+
+Done. Everything saved in: outputs/transformer/
